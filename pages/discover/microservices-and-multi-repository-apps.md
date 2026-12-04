@@ -22,7 +22,13 @@ Add one spreadsheet row for each application record, not one row for each reposi
 
 Map servers and databases by their exact names. Import servers, then database instances, then applications, as described in [Importing Data from Excel](import-from-excel.html#preparing-your-spreadsheet). One import row becomes one application record.
 
-Development, test, and production deployments are environments of the same business application, not three business applications. A tenant-specific configuration is not a separate business application by default. If you need to plan those environments separately, Tidal Accelerator can represent them as related application records that share a name and differ by environment. See [Copy values across applications](bulk-edits.html#copy-values-across-applications).
+Create a separate application record for each environment only when one of these is true, starting with the most common case:
+
+1. The environment runs on independent hardware or VMs, so production is sized and planned separately from UAT and development.
+2. The environments have different support lifecycles. For example, development migrates before UAT.
+3. The environments have diverged and have different code repositories or databases to analyze. This is unusual.
+
+When one of these applies, a separate record per environment is the right model. That is consistent with [Bulk Editing Records](bulk-edits.html). A tenant-specific configuration is not a separate business application by default.
 
 ## Analyze grouped source for one application
 
