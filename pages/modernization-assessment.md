@@ -4,7 +4,7 @@ title: Modernization Assessment
 layout: pages
 nav_exclude: true
 keywords: demo, data, resources, lab, hands-on
-last_updated: November 2026
+last_updated: December 2026
 permalink: modernization-assessment.html
 ---
 
@@ -318,11 +318,21 @@ The weighted score is an average of the above three values.
 
 ### MVA Recommendation
 
-Applications with a weighted score greater than three, that have a transition type of 'refactor' or 'replatform', and involve an element of Microsoft licensing are recommended for the MVA stage.
+Applications with a weighted score greater than three, that have a transition type of 'refactor' or 'replatform', and involve an element of Microsoft licensing are recommended for the MVA stage. An application is flagged as MVA-eligible only when it meets that full set of criteria. Scores and transition type alone are not sufficient.
 
-Whether an application has an element of Microsoft licensing is determined by examining the operating system of the application's servers, the database engine of its database instances, and whether the application includes any Microsoft licensing cost data.
+Whether an application has an element of Microsoft licensing is determined by examining the operating system of the application's servers, the database engine of its database instances, and whether the application includes any Microsoft licensing cost data. Those servers and databases must be related to the application in scope. You should be able to see them under the application's dependency tree.
+
+At a technical level, a Microsoft licensing element is detected when any of the following is true:
+
+- The application has one or more databases where the Database Engine is `SQLServer`.
+- The application has one or more servers where the Operating System contains the word `windows`, for example `Windows 2019`.
+- The application itself has a custom field meeting these requirements: the field name includes `Microsoft` or `Windows`, its category is `Financial`, its financial classification is `License`, and for the given application, the field's value is greater than 0.
+
+If the Scope Refinement Summary shows 0 applications eligible for MVA, the Microsoft licensing element is most likely not being detected in the current data set. Common causes include Linux-only workloads, databases with no Microsoft components (for example DynamoDB), or incomplete Microsoft licensing cost entries.
 
 The Scope Refinement Summary slide in the presentation illustrates the process of narrowing down applications in scope, with the final number indicating the number of applications recommended for the MVA stage.
+
+Applications that do not qualify follow other 6R paths (rehost, retain, retire, and so on) based on assessment insights and business priorities.
 
 {% include image.html file="ama19.PNG" %}
 <br>
