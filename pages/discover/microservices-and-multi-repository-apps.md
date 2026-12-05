@@ -22,11 +22,13 @@ Add one spreadsheet row for each application record, not one row for each reposi
 
 Map servers and databases by their exact names. Import servers, then database instances, then applications, as described in [Importing Data from Excel](import-from-excel.html#preparing-your-spreadsheet). One import row becomes one application record.
 
-Create a separate application record for each environment only when one of these is true, starting with the most common case:
+Model an application separately per environment only in three cases, in this priority order, most likely first:
 
-1. The environment runs on independent hardware or VMs, so production is sized and planned separately from UAT and development.
-2. The environments have different support lifecycles. For example, development migrates before UAT.
-3. The environments have diverged and have different code repositories or databases to analyze. This is unusual.
+1. It runs on independent hardware or VMs, so Prod is sized separately from UAT and Dev.
+2. The environments have different support lifecycles. For example, Dev migrates before UAT.
+3. The environments have diverged and have different code repositories or databases to analyze. This is unusual, but seen.
+
+If none of these apply, keep one business application and record dev, UAT, and prod as its environments.
 
 When one of these applies, a separate record per environment is the right model. That is consistent with [Bulk Editing Records](bulk-edits.html). A tenant-specific configuration is not a separate business application by default.
 
@@ -47,7 +49,7 @@ See [Code Analysis Overview](code-analysis-overview.html) for language coverage 
 1. Agree the application boundaries with the people who own and operate the software.
 2. Prepare the application records and their server and database mappings.
 3. Analyze the grouped source and send the results to the matching application record.
-4. If you are running a funded assessment, agree the in-scope records with your delivery partner before you treat the import as the final scope.
+4. If you are running a funded assessment, agree the in-scope records with your delivery partner before you treat the import as the final scope. An unresolved application boundary should not hold up the assessment. Document it as an exception, or escalate it in parallel, and continue.
 
 When a shared service supports more than one application, record the dependency once and attribute costs so the same spend is not counted twice.
 
