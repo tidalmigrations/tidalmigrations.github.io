@@ -36,6 +36,8 @@ You can always update a dependency after importing too.
 
 You should have one sheet or file per type of record.
 
+If your starting inventory is a list of repositories or microservices, import one application row for each business application, not one row for each repository. See [How does Tidal Accelerator handle microservices and applications with multiple repositories?](microservices-and-multi-repository-apps.html).
+
 Your spreadsheet must have a header row naming each column, and that header row must be the first row of the sheet. Do not leave blank or title rows above this header row. The importer reads this row to build the list of columns you map to Tidal fields.
 
 Here is an representation of how your spreadsheet should look. The columns here are for illustrative purposes only, yours can have as many as you need.
