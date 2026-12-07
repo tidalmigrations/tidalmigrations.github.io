@@ -49,7 +49,7 @@ When analyzing an application there are two workflows available. Deciding which 
    tidal analyze code [/path/to/source-code-A] [/path/to/source-code-B] --app-id [app_id_for_your_application]
    ```
 
-   If the application spans more than one repository, see [How does Tidal Accelerator handle microservices and applications with multiple repositories?](microservices-and-multi-repository-apps.html).
+   If the application spans more than one repository, see [Assessing applications with multiple repositories](microservices-and-multi-repository-apps.html).
 
 ### Offline mode
 
