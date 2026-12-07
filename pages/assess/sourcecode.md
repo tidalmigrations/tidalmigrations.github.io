@@ -49,6 +49,8 @@ When analyzing an application there are two workflows available. Deciding which 
    tidal analyze code [/path/to/source-code-A] [/path/to/source-code-B] --app-id [app_id_for_your_application]
    ```
 
+   If the application spans more than one repository, see [Assessing applications with multiple repositories](microservices-and-multi-repository-apps.html).
+
 ### Offline mode
 
 If the machine running code analysis can not access the internet; you can perform the analysis and store the results locally and upload those results to your workspace from a different machine. This process will involve two machines, one that has internet access and one that has no internet access, and a copy of the application's source code.
