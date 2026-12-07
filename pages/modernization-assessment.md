@@ -28,7 +28,7 @@ To run an AMA, follow this sequence. Key steps are covered in more detail later 
 8. Set each application's transition type and estimated migration cost, then generate insights and review them critically ([Step 7](#step-7)).
 9. Download and review the presentation ([Step 8](#step-8)).
 
-When you choose those applications, treat each one as a business application rather than a single repository. See [How does Tidal Accelerator handle microservices and applications with multiple repositories?](microservices-and-multi-repository-apps.html).
+When you choose those applications, treat each one as a business application rather than a single repository. See [Assessing applications with multiple repositories](microservices-and-multi-repository-apps.html).
 
 ## Resources
 
@@ -74,7 +74,7 @@ On the servers tab, upload your spreadsheet of server records. Follow the steps 
 
 For more details on uploading spreadsheets to Tidal Accelerator, including how to create custom data fields in Accelerator, see our documentation [here](https://guides.tidal.cloud/import-from-excel.html).
 
-If the customer inventory is a list of repositories or services, decide the application records first. See [How does Tidal Accelerator handle microservices and applications with multiple repositories?](microservices-and-multi-repository-apps.html).
+If the customer inventory is a list of repositories or services, decide the application records first. See [Assessing applications with multiple repositories](microservices-and-multi-repository-apps.html).
 
 {: .note }
 The file type of spreadsheets that you upload to Accelerator must be .xlsx
@@ -135,7 +135,7 @@ Once you are authenticated, run the following command from the root directory of
 
 Where `<id>` is the application's ID, found in the URL bar on the application page. You can find this command pre-generated for you on the application page in the 'Source Code Readiness' section.
 
-If the application spans more than one repository, pass those paths in one command or see [How does Tidal Accelerator handle microservices and applications with multiple repositories?](microservices-and-multi-repository-apps.html).
+If the application spans more than one repository, pass those paths in one command or see [Assessing applications with multiple repositories](microservices-and-multi-repository-apps.html).
 
 {% include image.html file="ama4.PNG" %}
 <br>
