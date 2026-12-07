@@ -4,53 +4,64 @@ layout: pages
 parent: Discover
 keywords: microservices, multiple repositories, application records, one repository per application, how many applications, ITSM lifecycle, source code analysis, import
 last_updated: December, 2026
-summary: "A repository is not a business application. Learn how to create application records and analyze grouped source when a capability spans microservices or more than one repository."
+summary: "Learn how to group microservices and repositories into business applications for discovery and source code analysis."
 permalink: microservices-and-multi-repository-apps.html
 ---
 
-A source code repository is not a business application. A business application is a logical grouping of software, services, data, and supporting technology that delivers a recognizable business capability and generally shares the same IT service management (ITSM) lifecycle. That means the capability is operated, supported, changed, maintained, and retired together. It does not mean every component must deploy at the same time, run on the same infrastructure, or live in one repository. In Tidal Accelerator, an application record represents that chosen boundary.
+You don't need to create an application in Tidal Accelerator for every source code repository or microservice you discover.
 
-## When to keep one record or create more
+A business application is a logical grouping of software, services, data, and supporting technology that delivers a recognizable business capability and generally shares the same IT service management (ITSM) lifecycle. The components don't have to be deployed at the same time or run on the same infrastructure.
 
-A platform may be one business application or several. Keep related services in one record when they share ownership, operations, and a common change process. Create separate records when a module has a different accountable owner, can be changed or retired on its own, or truly needs a different modernization decision. A module or microservice is not automatically its own assessment unit. Do not split a platform only to produce more records.
+## How many applications do I have?
 
-A payments capability may span several microservices and repositories and still be one application record if they share the same lifecycle and owner. If payments, customer onboarding, and reporting are independently owned and would be modernized differently, they can be separate records. Record shared services, such as identity, as dependencies rather than copying them into every application.
+A useful rule of thumb is to group components that generally share the same ITSM lifecycle and business ownership.
 
-## Import one row per application record
+Consider a payments application made up of ten microservices across multiple source code repositories. If they collectively support the VP of Finance and are operated and maintained together, you would typically assess them as one business application.
 
-Add one spreadsheet row for each application record, not one row for each repository. Keep the original repository list. Store repository paths in the 'Source Code Location' field.
+Customer onboarding and reporting may be part of the same technical platform but have different business owners. This is a good reason to consider separate application records. You'll be able to interview the people accountable for each capability, understand their priorities and develop modernization recommendations that they can act on.
 
-Map servers and databases by their exact names. Import servers, then database instances, then applications, as described in [Importing Data from Excel](import-from-excel.html#preparing-your-spreadsheet). One import row becomes one application record.
+The objective is to identify business applications that can be migrated or modernized as cohesively as possible, with clear accountability for the decisions and changes involved.
 
-Model an application separately per environment only in three cases, in this priority order, most likely first:
+## Development, UAT and Production
 
-1. It runs on independent hardware or VMs, so Prod is sized separately from UAT and Dev.
-2. The environments have different support lifecycles. For example, Dev migrates before UAT.
-3. The environments have diverged and have different code repositories or databases to analyze. This is unusual, but seen.
+Model an application separately per environment only in these three scenarios, in order of precedence:
 
-If none of these apply, keep one business application and record dev, UAT, and prod as its environments.
+1. Your environments run on independent hardware or virtual machines, requiring separate sizing and migration planning.
+2. Your environments have different support lifecycles. For example, you plan to migrate Dev before UAT.
+3. Your environments have diverged and have different source code repositories or databases to analyze.
 
-When one of these applies, a separate record per environment is the right model. That is consistent with [Bulk Editing Records](bulk-edits.html). A tenant-specific configuration is not a separate business application by default.
+If none of these apply, keep one business application and record Dev, UAT and Prod as its environments.
 
-## Analyze grouped source for one application
+Similarly, customer-specific configuration repositories do not typically warrant separate application records.
 
-Check out the related repositories and attach the results to that record's application ID. Pass each repository path to Tidal Tools in a single command. The tool treats all of those paths as source for the one application:
+See [Bulk Editing Records](bulk-edits.html) for working with applications across environments.
+
+## Importing your applications
+
+If you've started your discovery with an export from GitHub, Azure DevOps or another source control system, retain that inventory and group the repositories by business application before importing.
+
+Create one spreadsheet row per application record and associate the relevant servers and databases. Capture the source code locations in the 'Source Code Location' field, and retain your repository list for analysis.
+
+Import your servers and database instances before importing your applications, ensuring their names match those referenced in your application spreadsheet.
+
+See [Importing Data from Excel](import-from-excel.html#preparing-your-spreadsheet).
+
+## Analyzing multiple repositories together
+
+When an application spans multiple repositories, check out each repository locally and pass their paths to Tidal Tools in a single command:
 
 ```bash
 tidal analyze code /path/to/repo-a /path/to/repo-b --app-id [application-id]
 ```
 
-The command does not automatically group repositories into applications or map every dependency for you.
+The analysis results will be associated with the same application in Tidal Accelerator. You decide which repositories belong to that application.
 
-See [Code Analysis Overview](code-analysis-overview.html) for language coverage and limits, and [Performing Source Code Analysis](analyze-source-code.html) for login, offline analysis, and Docker requirements.
+See [Performing Source Code Analysis](analyze-source-code.html) and [Code Analysis Overview](code-analysis-overview.html) for further details.
 
-## Recommended sequence
+## Planning your modernization assessment
 
-1. Agree the application boundaries with the people who own and operate the software.
-2. Prepare the application records and their server and database mappings.
-3. Analyze the grouped source and send the results to the matching application record.
-4. If you are running a funded assessment, agree the in-scope records with your delivery partner before you treat the import as the final scope. An unresolved application boundary should not hold up the assessment. Document it as an exception, or escalate it in parallel, and continue.
+Confirm which business applications you're assessing with your customer and delivery partner. If you're uncertain about an application grouping, document the question or escalate it in parallel. Don't hold up a funded assessment while you resolve it. You can refine your application inventory as you learn more through discovery and interviews.
 
-When a shared service supports more than one application, record the dependency once and attribute costs so the same spend is not counted twice.
+Where applications share infrastructure or services such as identity, capture those dependencies and allocate costs appropriately to avoid double counting.
 
-See also [What Is a Business Application?](https://tidalcloud.com/blog/what-is-a-business-application/).
+For more on our approach, see [What Is a Business Application?](https://tidalcloud.com/blog/what-is-a-business-application/).
