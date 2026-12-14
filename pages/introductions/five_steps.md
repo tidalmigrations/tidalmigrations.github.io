@@ -3,7 +3,7 @@ elements to the cloud. However, the path to the cloud can be long and painful
 without proper planning and execution.  By following Tidal's five
 discovery layering techniques, you will be migrating to the cloud with ease!
 
-{% include image.html file="layered_discovery_expanded.png" caption="Tidal's
+{% include image.html file="layered_discovery_expanded.png" alt="Layered discovery diagram. Discovery order runs from the bottom layer to the top. Infrastructure layers, in order: Hypervisor Cluster Imports, Server Inventory Imports and Integrations, Database Server Imports, Host Discovery (Nmap). Application Centric layers, continuing in order: Database Analysis, Application Inventory Imports, DNS Discovery and URL Analysis, Interview Application Owners, Source Code Analysis." caption="Tidal's
 layered approach to application discovery, for cloud migration." %}
 
 # Five Steps To Discovery Bliss
