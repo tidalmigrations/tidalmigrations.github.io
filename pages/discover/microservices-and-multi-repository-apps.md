@@ -1,5 +1,5 @@
 ---
-title: How does Tidal Accelerator handle microservices and applications with multiple repositories?
+title: Assessing applications with multiple repositories
 layout: pages
 parent: Discover
 keywords: microservices, multiple repositories, application records, one repository per application, how many applications, ITSM lifecycle, source code analysis, import
