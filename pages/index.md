@@ -3,7 +3,7 @@ title: Layering Discovery Techniques
 layout: pages
 keywords: sync, import, discover, analyze, source code, discovery plan
 nav_exclude: true
-last_updated: April 23, 2020
+last_updated: December 14, 2026
 summary: "A quick guide on the various discovery techniques and how to layer them together to quickly and accurately discover your environment"
 permalink: index.html
 ---
